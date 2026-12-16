@@ -6995,9 +6995,20 @@ Stmt* parseCompileTimeForStmt(Parser* parser)
 
 Stmt* parseCompileTimeStmt(Parser* parser)
 {
-    parser->ReadToken(TokenType::Dollar);
+    Token dollarToken = parser->ReadToken(TokenType::Dollar);
     if (parser->LookAheadToken("for"))
     {
+        // `[ForceUnroll] for` replaces compile-time `$for`. Even though `$for` is removed in
+        // Slang 202c, we still parse it so that the rest of the function body is checked.
+        if (parser->currentModule->languageVersion >= SLANG_LANGUAGE_VERSION_202C)
+        {
+            parser->sink->diagnose(Diagnostics::RemovedCompileTimeFor{.location = dollarToken.loc});
+        }
+        else if (parser->currentModule->languageVersion >= SLANG_LANGUAGE_VERSION_2025)
+        {
+            parser->sink->diagnose(
+                Diagnostics::DeprecatedCompileTimeFor{.location = dollarToken.loc});
+        }
         return parseCompileTimeForStmt(parser);
     }
     else
