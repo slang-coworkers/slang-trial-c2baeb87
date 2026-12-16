@@ -238,6 +238,11 @@ Operations with side effects that were executed by the invocation before a `disc
 Compile-Time For Statement
 --------------------------
 
+> Note: The compile-time for statement is deprecated in Slang 2025 and 2026, and it is removed in Slang 202c.
+> Use a `for` statement with the `[ForceUnroll]` attribute instead. A compile-time for statement is not a loop:
+> an unlabelled `continue` in its body applies to the enclosing loop, and an unlabelled `break` applies to the
+> enclosing loop or `switch` statement. After the rewrite, both statements apply to the new `for` loop.
+
 A _compile-time for statement_ is used as an alternative to preprocessor techniques for loop unrolling.
 It looks like:
 

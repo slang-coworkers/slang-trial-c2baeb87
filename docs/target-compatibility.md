@@ -229,7 +229,17 @@ On GLSL and VK targets loop unrolling uses the [GL_EXT_control_flow_attributes](
 
 Metal Shading Language does not support loop unrolling.
 
-Slang does have a cross target mechanism to [unroll loops](language-reference/06-statements.md), in the section `Compile-Time For Statement`.
+Slang has its own cross target mechanism to unroll loops: the `[ForceUnroll]` attribute makes the Slang compiler unroll a `for` loop before it emits target code, so it does not depend on downstream compiler support. The compiler reports an error when it cannot unroll the loop.
+
+```hlsl
+[ForceUnroll]
+for (int i = 0; i < 4; i++)
+{
+    result += t.Sample(s, uv, int2(i - 2, 0));
+}
+```
+
+Use `[ForceUnroll]` instead of the [compile-time for statement](language-reference/statements.md#compile-time-for-statement) (`$for`), which is deprecated in Slang 2025 and 2026 and removed in Slang 202c.
 
 <a id="rwbuffer-atomics"></a>
 
