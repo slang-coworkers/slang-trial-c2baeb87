@@ -3236,6 +3236,20 @@ warning(
     span { loc = "location", message = "modifier '~modifierName' has been deprecated: ~message" }
 )
 
+warning(
+    "deprecated-compile-time-for",
+    31232,
+    "compile-time '$for' is deprecated",
+    span { loc = "location", message = "compile-time '$for' is deprecated and will be removed in Slang 202c. Use a 'for' loop with the '[ForceUnroll]' attribute instead." }
+)
+
+err(
+    "removed-compile-time-for",
+    31233,
+    "compile-time '$for' has been removed",
+    span { loc = "location", message = "compile-time '$for' has been removed in Slang 202c. Use a 'for' loop with the '[ForceUnroll]' attribute instead." }
+)
+
 -- Enums (320xx)
 
 err(
